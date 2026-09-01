@@ -16,6 +16,7 @@ import { PricingModel } from "./pricing/PricingModel";
 import { PricingPlanFitGuide } from "./pricing/PricingPlanFitGuide";
 import { PricingPlansGrid } from "./pricing/PricingPlansGrid";
 import { PricingSectionHeading } from "./pricing/PricingSectionHeading";
+import { TeamsOfferingCallout } from "./pricing/TeamsOfferingCallout";
 import { PricingWhyChoose } from "./pricing/PricingWhyChoose";
 import {
 	type PricingAudience,
@@ -131,6 +132,13 @@ export function Pricing() {
 			<section className="py-16 sm:py-24">
 				<Container>
 					<PricingIdealCustomers audience={audience} />
+				</Container>
+			</section>
+
+			{/* Sagyboar Teams offering */}
+			<section aria-label="Sagyboar Teams" className="py-16 sm:py-24">
+				<Container>
+					<TeamsOfferingCallout />
 				</Container>
 			</section>
 

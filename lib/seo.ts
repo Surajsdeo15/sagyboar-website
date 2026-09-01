@@ -1,4 +1,5 @@
 import {
+	organizationJsonLd,
 	type PageSeoEntry,
 	SITE_KEYWORDS,
 	SITE_NAME,
@@ -18,6 +19,39 @@ type FaqItem = {
 /** Build the dynamic OG image URL for a given on-image label */
 export function ogImageUrl(label: string): string {
 	return `/api/og?title=${encodeURIComponent(label)}`;
+}
+
+type ServiceJsonLdOptions = {
+	name: string;
+	description: string;
+	path: string;
+	serviceType?: string;
+};
+
+/** Build Service JSON-LD for offering pages (e.g. Sagyboar Teams) */
+export function buildServiceJsonLd({
+	name,
+	description,
+	path,
+	serviceType = "Development Team",
+}: ServiceJsonLdOptions) {
+	const canonicalPath = path.startsWith("/") ? path : `/${path}`;
+
+	return {
+		"@context": "https://schema.org",
+		"@type": "Service",
+		name,
+		description,
+		serviceType,
+		url: `${SITE_URL}${canonicalPath}`,
+		provider: {
+			"@type": "Organization",
+			name: organizationJsonLd.name,
+			url: organizationJsonLd.url,
+			logo: organizationJsonLd.logo,
+		},
+		areaServed: "Worldwide",
+	};
 }
 
 /** Build FAQPage JSON-LD from question/answer pairs */

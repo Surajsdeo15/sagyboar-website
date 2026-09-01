@@ -9,6 +9,7 @@ import { HeroSection } from "@/components/home/sections/HeroSection";
 import { HomeTestimonials } from "@/components/home/sections/HomeTestimonials";
 import { PerformanceStats } from "@/components/home/sections/PerformanceStats";
 import { PipelineSection } from "@/components/home/sections/PipelineSection";
+import { TeamsPromoSection } from "@/components/home/sections/TeamsPromoSection";
 import { TrustStrip } from "@/components/home/sections/TrustStrip";
 
 /** Full redesigned Sagyboar homepage */
@@ -23,6 +24,7 @@ export function HomePage() {
 			<DashboardShowcase />
 			<PerformanceStats />
 			<ComparisonSection />
+			<TeamsPromoSection />
 			<HomeTestimonials />
 			<FaqSection />
 			<FinalCta />

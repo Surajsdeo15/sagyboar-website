@@ -22,6 +22,7 @@ const corePages: { path: string; priority: number }[] = [
 	{ path: "/contact", priority: 0.7 },
 	{ path: "/jobs", priority: 0.7 },
 	{ path: "/partners", priority: 0.75 },
+	{ path: "/teams", priority: 0.85 },
 ];
 
 const featurePaths = featurePagesData.map(

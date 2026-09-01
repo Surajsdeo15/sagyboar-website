@@ -21,6 +21,7 @@ import {
 	Shield,
 	Sparkles,
 	Tag,
+	Users,
 } from "lucide-react";
 
 export type NavLinkItem = {
@@ -120,6 +121,7 @@ export const companyLinks: FooterLink[] = [
 	{ href: "/blog", label: "Blog", icon: Newspaper },
 	{ href: "/jobs", label: "Careers", icon: Briefcase },
 	{ href: "/partners", label: "Partner Program", icon: Handshake },
+	{ href: "/teams", label: "Sagyboar Teams", icon: Users },
 	{ href: "/contact", label: "Contact Us", icon: Mail },
 	{ href: "/pricing", label: "Pricing", icon: Tag },
 	{ href: "/terms-of-service", label: "Terms of Service", icon: FileText },

@@ -163,6 +163,20 @@ export const pageSeo = {
 			"agency DevOps partner",
 		],
 	},
+	teams: {
+		title: "Sagyboar Teams — Dev, DevOps & QA",
+		description:
+			"Get developers, DevOps, and QA for your startup — starting from one person or a full squad. Sagyboar Teams delivers end-to-end without in-house hiring.",
+		path: "/teams",
+		ogLabel: "Sagyboar Teams",
+		keywords: [
+			"development team for startups",
+			"DevOps and QA team for startups",
+			"affordable tech team for startups",
+			"startup DevOps team",
+			"startup development team",
+		],
+	},
 	solutionsSideProjects: {
 		title: "Side Projects — Deploy Without DevOps",
 		description:

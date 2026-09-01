@@ -38,6 +38,7 @@ export const siteNavLinks: SiteNavLink[] = [
 			"/blog",
 			"/jobs",
 			"/partners",
+			"/teams",
 			"/contact",
 			"/terms-of-service",
 			"/privacy",
