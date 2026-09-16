@@ -45,11 +45,8 @@ export const viewport: Viewport = {
 	width: "device-width",
 	initialScale: 1,
 	maximumScale: 5,
-	colorScheme: "light dark",
-	themeColor: [
-		{ media: "(prefers-color-scheme: light)", color: "#ffffff" },
-		{ media: "(prefers-color-scheme: dark)", color: "#08080A" },
-	],
+	colorScheme: "dark",
+	themeColor: "#000000",
 };
 
 const ROOT_TITLE = `${SITE_NAME} | AI-Native DevOps & Auto-Healing Deployment`;
@@ -112,7 +109,7 @@ export const metadata: Metadata = {
 	appleWebApp: {
 		capable: true,
 		title: SITE_NAME,
-		statusBarStyle: "default",
+		statusBarStyle: "black-translucent",
 	},
 };
 
@@ -121,7 +118,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 		<html
 			lang="en"
 			className={clsx(
-				"h-full scroll-smooth antialiased",
+				"dark h-full scroll-smooth bg-black antialiased",
 				GeistSans.variable,
 				GeistMono.variable,
 				display.variable,

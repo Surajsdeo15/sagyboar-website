@@ -11,7 +11,7 @@ type GlowButtonProps = {
 	href?: string;
 	onClick?: () => void;
 	className?: string;
-	variant?: "primary" | "ghost";
+	variant?: "primary" | "ghost" | "glow";
 	external?: boolean;
 	type?: "button" | "submit";
 	disabled?: boolean;
@@ -50,6 +50,8 @@ export function GlowButton({
 			"bg-sagy-accent text-sagy-accent-foreground shadow-sagy-glow hover:bg-sagy-accent-hover hover:brightness-100",
 		variant === "ghost" &&
 			"border border-sagy-border bg-sagy-heading/[0.04] text-sagy-heading hover:border-sagy-accent/40 hover:bg-sagy-accent/10 hover:text-sagy-accent",
+		variant === "glow" &&
+			"glow-btn-halo bg-sagy-accent text-sagy-accent-foreground hover:bg-sagy-accent-hover hover:brightness-100",
 		disabled && "cursor-not-allowed opacity-60 hover:brightness-100",
 		className,
 	);

@@ -2,7 +2,6 @@
 
 import { GlowButton } from "@/components/design-system/GlowButton";
 import { NavMegaMenu } from "@/components/design-system/NavMegaMenu";
-import { ThemeToggle } from "@/components/ui/sagy/theme-toggle";
 import { Sagyboar_LOGO_SRC, Sagyboar_PORTAL_URL } from "@/constants/branding";
 import { FREE_DEPLOY_LANDING_PATH } from "@/constants/free-deploy";
 import { navMenuSections } from "@/constants/navigation";
@@ -93,8 +92,8 @@ export function SiteNav() {
 				<nav
 					aria-label="Main navigation"
 					className={cn(
-						"relative z-20 flex items-center justify-between gap-4 rounded-full border border-sagy-border px-4 py-2.5 backdrop-blur-xl transition-all duration-300 sm:px-5",
-						scrolled ? "bg-sagy-bg/80 shadow-sagy-soft" : "bg-sagy-bg/50",
+						"sagy-nav-glass relative z-20 flex items-center justify-between gap-4 rounded-full px-4 py-2.5 transition-all duration-300 sm:px-5",
+						scrolled && "sagy-nav-glass-scrolled",
 					)}
 				>
 					{/* Brand */}
@@ -108,13 +107,13 @@ export function SiteNav() {
 							alt=""
 							width={32}
 							height={32}
-							className="size-8 object-contain"
+							className="size-8 rounded-md object-contain ring-1 ring-white"
 							aria-hidden="true"
 						/>
-						<span className="hidden font-display text-sm uppercase tracking-wide text-sagy-heading sm:inline">
+						<span className="hidden font-display text-sm uppercase tracking-wide text-white sm:inline">
 							Sagyboar
 						</span>
-						<span className="rounded-md border border-sagy-border bg-sagy-heading/[0.04] px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-sagy-muted">
+						<span className="rounded-md border border-white/25 bg-white/10 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-white/80">
 							AI-DevOps
 						</span>
 					</Link>
@@ -150,8 +149,8 @@ export function SiteNav() {
 										className={cn(
 											"flex items-center gap-1 rounded-lg px-3 py-1.5 font-sans text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sagy-accent",
 											active || expanded
-												? "bg-sagy-accent/15 text-sagy-heading"
-												: "text-sagy-body hover:text-sagy-heading",
+												? "bg-white/15 text-white"
+												: "text-white/80 hover:text-white",
 										)}
 										aria-current={active ? "page" : undefined}
 										aria-expanded={link.menu ? expanded : undefined}
@@ -161,8 +160,8 @@ export function SiteNav() {
 										{link.menu && (
 											<ChevronDown
 												className={cn(
-													"size-3.5 text-sagy-muted transition-transform duration-200",
-													expanded && "rotate-180 text-sagy-accent",
+													"size-3.5 text-white/70 transition-transform duration-200",
+													expanded && "rotate-180 text-white",
 												)}
 												aria-hidden="true"
 											/>
@@ -186,7 +185,6 @@ export function SiteNav() {
 
 					{/* Right actions */}
 					<div className="flex items-center gap-2 sm:gap-3">
-						{!isFreeDeployPage && <ThemeToggle />}
 						<GlowButton
 							href={
 								isFreeDeployPage
@@ -194,7 +192,7 @@ export function SiteNav() {
 									: Sagyboar_PORTAL_URL
 							}
 							external={!isFreeDeployPage}
-							variant={isFreeDeployPage ? "ghost" : "primary"}
+							variant={isFreeDeployPage ? "ghost" : "glow"}
 							className={cn(
 								isFreeDeployPage
 									? "inline-flex !px-3 !py-1.5 !text-[10px]"
@@ -206,7 +204,7 @@ export function SiteNav() {
 						{!isFreeDeployPage && (
 							<button
 								type="button"
-								className="inline-flex size-9 items-center justify-center rounded-lg border border-sagy-border bg-sagy-heading/[0.04] text-sagy-body lg:hidden"
+								className="inline-flex size-9 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-white lg:hidden"
 								onClick={() => setMobileOpen((o) => !o)}
 								aria-expanded={mobileOpen}
 								aria-label={mobileOpen ? "Close menu" : "Open menu"}
@@ -341,6 +339,7 @@ export function SiteNav() {
 							<GlowButton
 								href={Sagyboar_PORTAL_URL}
 								external
+								variant="glow"
 								className="w-full"
 							>
 								Launch App

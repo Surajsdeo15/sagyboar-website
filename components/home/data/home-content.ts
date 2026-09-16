@@ -58,24 +58,75 @@ export const agentTerminalLines: TerminalLine[] = [
 
 export type PipelineStage = {
 	id: string;
+	n: string;
 	label: string;
 	meta: string;
+	description: string;
 	icon: LucideIcon;
 };
 
+export const pipelineContent = {
+	eyebrow: "HOW IT WORKS",
+	title: "FROM COMMIT TO HEALED.",
+	titleHighlight: "HEALED.",
+	subline:
+		"Every push runs through the agent — build, deploy, watch, and recover without a war room.",
+};
+
 export const pipelineStages: PipelineStage[] = [
-	{ id: "commit", label: "COMMIT", meta: "a3f9c12", icon: GitBranch },
-	{ id: "build", label: "BUILD", meta: "8s", icon: Wrench },
-	{ id: "deploy", label: "DEPLOY", meta: "Live", icon: Rocket },
-	{ id: "agent", label: "AI AGENT", meta: "Active", icon: Bot },
-	{ id: "heal", label: "HEAL", meta: "OK", icon: HeartPulse },
+	{
+		id: "commit",
+		n: "01",
+		label: "COMMIT",
+		meta: "a3f9c12",
+		description: "Connect GitHub or GitLab. Every push is picked up.",
+		icon: GitBranch,
+	},
+	{
+		id: "build",
+		n: "02",
+		label: "BUILD",
+		meta: "8s",
+		description: "Containers compile in seconds with cached layers.",
+		icon: Wrench,
+	},
+	{
+		id: "deploy",
+		n: "03",
+		label: "DEPLOY",
+		meta: "Live",
+		description: "Rolling update to production with health checks.",
+		icon: Rocket,
+	},
+	{
+		id: "agent",
+		n: "04",
+		label: "AI AGENT",
+		meta: "Active",
+		description: "The agent watches logs, metrics, and deploys in real time.",
+		icon: Bot,
+	},
+	{
+		id: "heal",
+		n: "05",
+		label: "HEAL",
+		meta: "OK",
+		description: "Restart, rollback, or scale — automatically.",
+		icon: HeartPulse,
+	},
 ];
 
 /** ─── Trust strip ──────────────────────────────────────────────── */
 
 export const trustStrip = {
-	headline: "Trusted by engineers scaling modern stacks",
-	logos: ["Documentsheet", "Craftfosslabs", "Hoodninja", "Volnyn"] as const,
+	logos: [
+		{ name: "Google", mark: "google" as const },
+		{ name: "Apple", mark: "apple" as const },
+		{ name: "Microsoft", mark: "microsoft" as const },
+		{ name: "Amazon", mark: "amazon" as const },
+		{ name: "GitHub", mark: "github" as const },
+		{ name: "Slack", mark: "slack" as const },
+	],
 };
 
 /** ─── Features bento ─────────────────────────────────────────── */

@@ -8,14 +8,16 @@ import {
 import { useReducedMotion } from "@/components/design-system/useReducedMotion";
 import { heroContent } from "@/components/home/data/home-content";
 import { AgentTerminal } from "@/components/home/sections/AgentTerminal";
+import { TabScreen } from "@/components/home/sections/TabScreen";
+import Orb from "@/components/ui/Orb";
+import ShinyText from "@/components/ui/ShinyText";
 import { Sagyboar_PORTAL_URL } from "@/constants/branding";
 import { motion } from "framer-motion";
 
 export function HeroSection() {
 	const reducedMotion = useReducedMotion();
-	const headlineParts = heroContent.headline.split(
-		heroContent.headlineHighlight,
-	);
+	const eyebrowYear = heroContent.eyebrow.match(/\[([^\]]+)\]/)?.[1];
+	const eyebrowLabel = heroContent.eyebrow.replace(/\s*\[[^\]]*\]\s*$/, "");
 
 	return (
 		<ScrollReveal
@@ -24,63 +26,97 @@ export function HeroSection() {
 			aria-label="Hero"
 			stagger
 		>
-			<div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
-				{/* Left */}
-				<div className="flex flex-col gap-6">
-					<ScrollRevealItem>
-						<p className="font-mono text-xs uppercase tracking-[0.2em] text-sagy-muted">
-							{heroContent.eyebrow}
-						</p>
+			<div className="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+				<Orb
+					hue={220}
+					hoverIntensity={0.72}
+					rotateOnHover
+					backgroundColor="#000000"
+				/>
+			</div>
+			<div className="relative z-10 mx-auto flex max-w-7xl flex-col items-center gap-12 text-center lg:gap-16">
+				<div className="flex w-full max-w-3xl flex-col items-center gap-6">
+					<ScrollRevealItem className="flex justify-center">
+						<div className="hero-status-glass inline-flex w-fit items-center rounded-full p-1">
+							<span className="hero-status-glass-chip inline-flex items-center gap-2 rounded-full px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-white">
+								<span className="relative flex size-1.5" aria-hidden="true">
+									{!reducedMotion && (
+										<span className="absolute inset-0 rounded-full bg-red-500 opacity-75 motion-safe:animate-ping" />
+									)}
+									<span className="relative size-1.5 rounded-full bg-red-500 shadow-[0_0_8px_rgb(239_68_68/0.95)]" />
+								</span>
+								{eyebrowLabel}
+							</span>
+							{eyebrowYear && (
+								<span className="px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-white/55">
+									{eyebrowYear}
+								</span>
+							)}
+						</div>
 					</ScrollRevealItem>
 
 					<ScrollRevealItem>
-						<h1 className="font-display text-4xl uppercase leading-[0.92] tracking-tight text-sagy-heading sm:text-5xl lg:text-6xl xl:text-7xl">
-							{headlineParts[0]}
-							<span className="text-sagy-accent">
-								{heroContent.headlineHighlight}
+						<h1 className="font-display text-4xl uppercase leading-[0.92] tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl">
+							<span className="block">SHIP YOUR APP.</span>
+							<span className="block">
+								SKIP THE{" "}
+								<ShinyText
+									text={heroContent.headlineHighlight}
+									color="#A67B5B"
+									shineColor="#FAF7F2"
+									speed={2.4}
+									delay={0.8}
+									spread={120}
+									direction="left"
+									className="font-display uppercase"
+								/>
+								.
+								<span
+									className="ml-1 inline-block h-[0.85em] w-[0.12em] translate-y-[0.05em] bg-sagy-accent motion-safe:animate-cursor-blink"
+									aria-hidden="true"
+								/>
 							</span>
-							{headlineParts[1]}
-							<span
-								className="ml-1 inline-block h-[0.85em] w-[0.12em] translate-y-[0.05em] bg-sagy-accent motion-safe:animate-cursor-blink"
-								aria-hidden="true"
-							/>
 						</h1>
 					</ScrollRevealItem>
 
 					<ScrollRevealItem>
-						<p className="max-w-lg font-sans text-base leading-relaxed text-sagy-body sm:text-lg">
+						<p className="mx-auto max-w-lg font-sans text-base leading-relaxed text-[#e1e1e1] sm:text-lg">
 							{heroContent.subline}
 						</p>
 					</ScrollRevealItem>
 
-					<ScrollRevealItem>
-						<div className="flex flex-wrap items-center gap-3">
+					<ScrollRevealItem className="flex justify-center">
+						<div className="flex flex-wrap items-center justify-center gap-3">
 							<GlowButton href={Sagyboar_PORTAL_URL} external>
 								{heroContent.cta}
 							</GlowButton>
 						</div>
 					</ScrollRevealItem>
 
-					<ScrollRevealItem>
-						<div className="flex flex-wrap gap-2 pt-2">
+					<ScrollRevealItem className="flex justify-center">
+						<div className="flex flex-wrap justify-center gap-2 pt-2">
 							{heroContent.badges.map((badge) => (
 								<span
 									key={badge}
-									className="inline-flex items-center gap-2 rounded-full border border-sagy-border bg-sagy-heading/[0.03] px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-sagy-muted"
+									className="hero-status-glass inline-flex w-fit items-center rounded-full p-0.5"
 								>
-									<span
-										className="size-1.5 rounded-full bg-sagy-accent"
-										aria-hidden="true"
-									/>
-									{badge}
+									<span className="hero-status-glass-chip inline-flex items-center gap-2 rounded-full px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-white">
+										<span className="relative flex size-1.5" aria-hidden="true">
+											{!reducedMotion && (
+												<span className="absolute inset-0 rounded-full bg-sagy-accent opacity-75 motion-safe:animate-ping" />
+											)}
+											<span className="relative size-1.5 rounded-full bg-sagy-accent shadow-[0_0_8px_rgb(var(--sagy-accent)/0.85)]" />
+										</span>
+										{badge}
+									</span>
 								</span>
 							))}
 						</div>
 					</ScrollRevealItem>
 				</div>
 
-				{/* Right — live terminal */}
 				<motion.div
+					className="w-full max-w-6xl"
 					{...(reducedMotion
 						? {}
 						: {
@@ -94,7 +130,9 @@ export function HeroSection() {
 								},
 							})}
 				>
-					<AgentTerminal />
+					<TabScreen>
+						<AgentTerminal />
+					</TabScreen>
 				</motion.div>
 			</div>
 		</ScrollReveal>

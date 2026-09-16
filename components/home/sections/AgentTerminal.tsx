@@ -14,7 +14,7 @@ function formatTimestamp() {
 	return now.toTimeString().slice(0, 8);
 }
 
-function lineColor(type: TerminalLine["type"]) {
+function lineColor(type: TerminalLine["type"], glass = false) {
 	switch (type) {
 		case "success":
 			return "text-sagy-success";
@@ -23,7 +23,7 @@ function lineColor(type: TerminalLine["type"]) {
 		case "info":
 			return "text-sagy-accent";
 		default:
-			return "text-sagy-body";
+			return glass ? "text-white/75" : "text-sagy-body";
 	}
 }
 
@@ -102,29 +102,31 @@ export function AgentTerminal() {
 
 	return (
 		<BrowserFrame
+			glass
 			title="Sagyboar Agent // Live"
-			contentClassName="min-h-[320px] sm:min-h-[380px]"
+			className="rounded-[1.05rem]"
+			contentClassName="min-h-[380px] sm:min-h-[480px] lg:min-h-[540px]"
 		>
-			<div
-				ref={containerRef}
-				className="max-h-[380px] overflow-y-auto p-4 font-mono text-xs leading-relaxed [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:p-5 sm:text-[13px]"
-				role="log"
-				aria-live="polite"
-				aria-label="Live agent terminal output"
-			>
-				{displayedLines.map((entry, i) => (
-					<div key={`${entry.ts}-${i}`} className="mb-1.5 flex gap-2">
-						<span className="shrink-0 text-sagy-muted">[{entry.ts}]</span>
-						<span className={cn("break-all", lineColor(entry.line.type))}>
-							{entry.line.text.slice(0, entry.charCount)}
-						</span>
-					</div>
-				))}
-				<span
-					className="inline-block h-4 w-2 bg-sagy-accent motion-safe:animate-cursor-blink"
-					aria-hidden="true"
-				/>
-			</div>
+				<div
+					ref={containerRef}
+					className="max-h-[520px] overflow-y-auto p-4 font-mono text-xs leading-relaxed [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:max-h-[620px] sm:p-5 sm:text-[13px]"
+					role="log"
+					aria-live="polite"
+					aria-label="Live agent terminal output"
+				>
+					{displayedLines.map((entry, i) => (
+						<div key={`${entry.ts}-${i}`} className="mb-1.5 flex gap-2">
+							<span className="shrink-0 text-white/40">[{entry.ts}]</span>
+							<span className={cn("break-all", lineColor(entry.line.type, true))}>
+								{entry.line.text.slice(0, entry.charCount)}
+							</span>
+						</div>
+					))}
+					<span
+						className="inline-block h-4 w-2 bg-sagy-accent motion-safe:animate-cursor-blink"
+						aria-hidden="true"
+					/>
+				</div>
 		</BrowserFrame>
 	);
 }

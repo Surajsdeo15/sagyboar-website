@@ -17,7 +17,6 @@ import { createPortal } from "react-dom";
 import { RequestDemoModal } from "./RequestDemoModal";
 import { trackGAEvent } from "./analitycs";
 import { Logo } from "./shared/Logo";
-import { ThemeToggle } from "./theme-toggle";
 import { Button } from "./ui/button";
 
 const SCROLL_THRESHOLD = 15;
@@ -538,7 +537,6 @@ export function Header() {
 										</span>
 									</Link>
 								</Button>
-								<ThemeToggle />
 
 								<div className="lg:hidden">
 									<MobileNavigation onRequestDemo={openRequestDemo} />
