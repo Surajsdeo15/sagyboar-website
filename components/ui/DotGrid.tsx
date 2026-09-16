@@ -269,17 +269,14 @@ export default function DotGrid({
 
 	useEffect(() => {
 		buildGrid();
-		let ro: ResizeObserver | null = null;
-		if ("ResizeObserver" in window) {
-			ro = new ResizeObserver(buildGrid);
-			if (wrapperRef.current) ro.observe(wrapperRef.current);
-		} else {
-			window.addEventListener("resize", buildGrid);
+		const wrapper = wrapperRef.current;
+		if (typeof ResizeObserver !== "undefined" && wrapper) {
+			const ro = new ResizeObserver(buildGrid);
+			ro.observe(wrapper);
+			return () => ro.disconnect();
 		}
-		return () => {
-			if (ro) ro.disconnect();
-			else window.removeEventListener("resize", buildGrid);
-		};
+		window.addEventListener("resize", buildGrid);
+		return () => window.removeEventListener("resize", buildGrid);
 	}, [buildGrid]);
 
 	useEffect(() => {
